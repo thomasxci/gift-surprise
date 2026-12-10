@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081729">
+<title>Una sorpresa per te ❤️</title>
+
+<style>
+:root {
+  --navy: #081729;
+  --blue: #102a45;
+  --silver: #dce3eb;
+  --light: #f5f4ef;
+  --gold: #c9b88c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #193956 0%, #081729 65%);
+  color: var(--light);
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+}
+
+.top-label {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #b7c5d4;
+  margin-bottom: 20px;
+}
+
+.ticket {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(220,227,235,.55);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #17334e, #0b1c30 65%);
+  box-shadow: 0 20px 55px rgba(0,0,0,.4);
+  padding: 28px 22px;
+}
+
+.ticket:before,
+.ticket:after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--navy);
+  top: 57%;
+}
+
+.ticket:before { left: -13px; }
+.ticket:after { right: -13px; }
+
+.brand {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: var(--gold);
+}
+
+.plane {
+  text-align: center;
+  font-size: 29px;
+  margin: 18px 0 12px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 27px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  line-height: 1.25;
+  margin: 0 0 10px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #c1ccda;
+  line-height: 1.6;
+  margin: 0 auto 25px;
+  max-width: 280px;
+}
+
+.divider {
+  border-top: 1px dashed rgba(220,227,235,.4);
+  margin: 20px 0;
+}
+
+.progress {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.step-title {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #c4d1df;
+  margin-bottom: 17px;
+}
+
+.scratch-area {
+  position: relative;
+  height: 112px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+}
+
+.answer {
+  text-align: center;
+  padding: 12px;
+  width: 100%;
+}
+
+.answer .small {
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #657587;
+  margin-bottom: 8px;
+}
+
+.answer .value {
+  font-size: 23px;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+.answer .detail {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: #536477;
+  margin-top: 7px;
+}
+
+#scratchCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.hint {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: #c4cfdb;
+  margin-top: 15px;
+}
+
+.reveal-button,
+.start-button {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--gold);
+  background: linear-gradient(120deg, #d9c99f, #f1e8d2);
+  color: #14283b;
+  border-radius: 7px;
+  padding: 15px;
+  margin-top: 17px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.reveal-button:active,
+.start-button:active {
+  transform: scale(.98);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.footer {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #8296aa;
+  margin-top: 23px;
+}
+
+.final-title {
+  text-align: center;
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-family: Arial, sans-serif;
+  margin-bottom: 18px;
+}
+
+.final-destination {
+  font-size: 32px;
+  text-align: center;
+  margin: 8px 0;
+}
+
+.final-date {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #d5deea;
+}
+
+.final-included {
+  text-align: center;
+  font-size: 19px;
+  line-height: 1.5;
+  margin: 23px 0;
+}
+
+.final-message {
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #d3dce6;
+  margin-top: 20px;
+}
+
+.small-plane {
+  text-align: center;
+  font-size: 27px;
+  margin: 20px 0 5px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="top-label">A SPECIAL GIFT FOR YOU</div>
+
+  <div class="ticket">
+
+    <div class="brand">YOUR PRIVATE BOARDING PASS</div>
+
+    <div id="intro">
+      <div class="plane">✈</div>
+
+      <h1>Ho una sorpresa<br>per te ❤️</h1>
+
+      <p class="subtitle">
+        Ho organizzato qualcosa di speciale
+        per noi due.<br>
+        Ma prima dovrai scoprire tutti gli indizi...
+      </p>
+
+      <div class="divider"></div>
+
+      <button class="start-button" onclick="startGame()">
+        SCOPRI IL TUO REGALO
+      </button>
+    </div>
+
+    <div id="game" class="hidden">
+
+      <div class="progress" id="progress">
+        REVELATION 01 / 03
+      </div>
+
+      <div class="step-title" id="stepTitle">
+        LE DATE
+      </div>
+
+      <div class="scratch-area" id="scratchArea">
+
+        <div class="answer">
+          <div class="small" id="answerLabel">
+            IL NOSTRO VIAGGIO
+          </div>
+          <div class="value" id="answerValue">
+            14–18 SETTEMBRE
+          </div>
+          <div class="detail" id="answerDetail">
+            2027
+          </div>
+        </div>
+
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+
+      <div class="hint" id="hint">
+        Strofina il dito sulla superficie argentata ✨
+      </div>
+
+      <button class="reveal-button" id="revealButton"
+        onclick="revealAnswer()">
+        TOCCA PER SCOPRIRE
+      </button>
+
+      <button class="start-button hidden" id="nextButton"
+        onclick="nextStep()">
+        CONTINUA
+      </button>
+
+    </div>
+
+    <div id="final" class="hidden">
+
+      <div class="divider"></div>
+
+      <div class="final-title">
+        DESTINATION CONFIRMED
+      </div>
+
+      <div class="final-destination">
+        OSLO 🇳🇴
+      </div>
+
+      <div class="final-date">
+        14 – 18 SETTEMBRE 2027
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="step-title">IL TUO REGALO</div>
+
+      <div class="final-included">
+        VOLO A/R PER DUE<br>
+        +<br>
+        MINICROCIERA SUI<br>
+        FIORDI NORVEGESI
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="final-message">
+        Prepara la valigia.<br>
+        Il prossimo ricordo bello<br>
+        lo costruiremo insieme. ❤️
+      </div>
+
+      <div class="small-plane">✈</div>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    ONE JOURNEY · TWO HEARTS · MANY MEMORIES
+  </div>
+
+</div>
+
+<script>
+const steps = [
+  {
+    title: "LE DATE",
+    label: "IL NOSTRO VIAGGIO",
+    value: "14–18 SETTEMBRE",
+    detail: "2027"
+  },
+  {
+    title: "LA DESTINAZIONE",
+    label: "SI PARTE PER",
+    value: "OSLO 🇳🇴",
+    detail: "NORVEGIA"
+  },
+  {
+    title: "COSA È INCLUSO",
+    label: "IL TUO REGALO",
+    value: "VOLO A/R PER DUE",
+    detail: "+ MINICROCIERA SUI FIORDI NORVEGESI"
+  }
+];
+
+let currentStep = 0;
+let scratchedDistance = 0;
+let isDrawing = false;
+let lastX = 0;
+let lastY = 0;
+let isRevealed = false;
+
+const canvas = document.getElementById("scratchCanvas");
+const ctx = canvas.getContext("2d");
+
+function startGame() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  showStep();
+}
+
+function showStep() {
+  const step = steps[currentStep];
+
+  document.getElementById("progress").textContent =
+    "REVELATION 0" + (currentStep + 1) + " / 03";
+
+  document.getElementById("stepTitle").textContent = step.title;
+  document.getElementById("answerLabel").textContent = step.label;
+  document.getElementById("answerValue").textContent = step.value;
+  document.getElementById("answerDetail").textContent = step.detail;
+
+  document.getElementById("hint").textContent =
+    "Strofina il dito sulla superficie argentata ✨";
+
+  document.getElementById("revealButton").classList.remove("hidden");
+  document.getElementById("nextButton").classList.add("hidden");
+
+  isRevealed = false;
+  scratchedDistance = 0;
+
+  setTimeout(drawScratchCover, 50);
+}
+
+function drawScratchCover() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.globalCompositeOperation = "source-over";
+
+  const gradient = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+  gradient.addColorStop(0, "#f5f6f7");
+  gradient.addColorStop(.5, "#aeb8c3");
+  gradient.addColorStop(1, "#e5e9ed");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, rect.width, rect.height);
+
+  ctx.strokeStyle = "rgba(255,255,255,.55)";
+  ctx.lineWidth = 1;
+
+  for (let x = -rect.height; x < rect.width + rect.height; x += 12) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x + rect.height, rect.height);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = "#526174";
+  ctx.font = "bold 11px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("✦  SCRATCH TO REVEAL  ✦",
+    rect.width / 2, rect.height / 2 + 4);
+}
+
+function scratch(x, y) {
+  if (isRevealed) return;
+
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.beginPath();
+  ctx.arc(x, y, 19, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+canvas.addEventListener("pointerdown", function(e) {
+  if (isRevealed) return;
+
+  isDrawing = true;
+  const rect = canvas.getBoundingClientRect();
+
+  lastX = e.clientX - rect.left;
+  lastY = e.clientY - rect.top;
+
+  scratch(lastX, lastY);
+  canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener("pointermove", function(e) {
+  if (!isDrawing || isRevealed) return;
+
+  const rect = canvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  scratch(x, y);
+
+  scratchedDistance += Math.hypot(x - lastX, y - lastY);
+
+  lastX = x;
+  lastY = y;
+
+  if (scratchedDistance > rect.width * 1.7) {
+    revealAnswer();
+  }
+});
+
+canvas.addEventListener("pointerup", function() {
+  isDrawing = false;
+});
+
+canvas.addEventListener("pointercancel", function() {
+  isDrawing = false;
+});
+
+function revealAnswer() {
+  if (isRevealed) return;
+
+  isRevealed = true;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  document.getElementById("hint").textContent =
+    "Indizio scoperto! ❤️";
+
+  document.getElementById("revealButton").classList.add("hidden");
+  document.getElementById("nextButton").classList.remove("hidden");
+
+  document.getElementById("nextButton").textContent =
+    currentStep === 2 ? "SCOPRI IL REGALO COMPLETO" : "CONTINUA";
+}
+
+function nextStep() {
+  if (!isRevealed) return;
+
+  currentStep++;
+
+  if (currentStep < steps.length) {
+    showStep();
+  } else {
+    document.getElementById("game").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+  }
+}
+</script>
+
+</body>
+</html>
