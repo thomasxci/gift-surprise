@@ -38,15 +38,6 @@ body {
   max-width: 430px;
 }
 
-.top-label {
-  text-align: center;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: #b7c5d4;
-  margin-bottom: 20px;
-}
-
 .ticket {
   position: relative;
   overflow: hidden;
@@ -74,15 +65,11 @@ body {
 .brand {
   text-align: center;
   font-family: Arial, sans-serif;
-  letter-spacing: 4px;
-  font-size: 10px;
+  letter-spacing: 3px;
+  font-size: 11px;
+  line-height: 1.5;
   color: var(--gold);
-}
-
-.plane {
-  text-align: center;
-  font-size: 29px;
-  margin: 18px 0 12px;
+  margin-bottom: 20px;
 }
 
 h1 {
@@ -108,27 +95,9 @@ h1 {
   margin: 20px 0;
 }
 
-.progress {
-  text-align: center;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--gold);
-  margin-bottom: 14px;
-}
-
-.step-title {
-  text-align: center;
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: #c4d1df;
-  margin-bottom: 17px;
-}
-
 .scratch-area {
   position: relative;
-  height: 112px;
+  height: 125px;
   border-radius: 9px;
   overflow: hidden;
   background: var(--light);
@@ -140,29 +109,18 @@ h1 {
 
 .answer {
   text-align: center;
-  padding: 12px;
+  padding: 12px 15px;
   width: 100%;
 }
 
-.answer .small {
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #657587;
-  margin-bottom: 8px;
-}
-
 .answer .value {
-  font-size: 23px;
+  font-size: clamp(19px, 5vw, 23px);
   font-weight: bold;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
-.answer .detail {
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  color: #536477;
-  margin-top: 7px;
+.answer .value.long-answer {
+  font-size: clamp(16px, 4.5vw, 20px);
 }
 
 #scratchCanvas {
@@ -180,6 +138,7 @@ h1 {
   font-size: 11px;
   color: #c4cfdb;
   margin-top: 15px;
+  line-height: 1.5;
 }
 
 .reveal-button,
@@ -208,22 +167,14 @@ h1 {
   display: none !important;
 }
 
-.footer {
-  text-align: center;
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #8296aa;
-  margin-top: 23px;
-}
-
 .final-title {
   text-align: center;
   color: var(--gold);
   font-size: 13px;
-  letter-spacing: 3px;
+  letter-spacing: 2.5px;
   font-family: Arial, sans-serif;
   margin-bottom: 18px;
+  line-height: 1.5;
 }
 
 .final-destination {
@@ -238,6 +189,7 @@ h1 {
   font-size: 13px;
   letter-spacing: 2px;
   color: #d5deea;
+  line-height: 1.6;
 }
 
 .final-included {
@@ -254,33 +206,26 @@ h1 {
   color: #d3dce6;
   margin-top: 20px;
 }
-
-.small-plane {
-  text-align: center;
-  font-size: 27px;
-  margin: 20px 0 5px;
-}
 </style>
 </head>
 
 <body>
 <div class="container">
 
-  <div class="top-label">A SPECIAL GIFT FOR YOU</div>
-
   <div class="ticket">
 
-    <div class="brand">YOUR PRIVATE BOARDING PASS</div>
+    <div class="brand" id="brandLabel">
+      TUTTO COMINCIA DA QUI
+    </div>
 
     <div id="intro">
-      <div class="plane">✈</div>
 
-      <h1>Ho una sorpresa<br>per te ❤️</h1>
+      <h1>Sei pronta a scoprire la sorpresa?</h1>
 
       <p class="subtitle">
-        Ho organizzato qualcosa di speciale
-        per noi due.<br>
-        Ma prima dovrai scoprire tutti gli indizi...
+        Ci sono tre cose che devi sapere.
+        Scoprile una alla volta… e preparati
+        a qualcosa di speciale.
       </p>
 
       <div class="divider"></div>
@@ -292,26 +237,10 @@ h1 {
 
     <div id="game" class="hidden">
 
-      <div class="progress" id="progress">
-        REVELATION 01 / 03
-      </div>
-
-      <div class="step-title" id="stepTitle">
-        LE DATE
-      </div>
-
       <div class="scratch-area" id="scratchArea">
 
         <div class="answer">
-          <div class="small" id="answerLabel">
-            IL NOSTRO VIAGGIO
-          </div>
-          <div class="value" id="answerValue">
-            14–18 SETTEMBRE
-          </div>
-          <div class="detail" id="answerDetail">
-            2027
-          </div>
+          <div class="value" id="answerValue"></div>
         </div>
 
         <canvas id="scratchCanvas"></canvas>
@@ -338,7 +267,7 @@ h1 {
       <div class="divider"></div>
 
       <div class="final-title">
-        DESTINATION CONFIRMED
+        LA NOSTRA PROSSIMA AVVENTURA
       </div>
 
       <div class="final-destination">
@@ -351,11 +280,8 @@ h1 {
 
       <div class="divider"></div>
 
-      <div class="step-title">IL TUO REGALO</div>
-
       <div class="final-included">
-        VOLO A/R PER DUE<br>
-        +<br>
+        VIAGGIO A/R +<br>
         MINICROCIERA SUI<br>
         FIORDI NORVEGESI
       </div>
@@ -363,19 +289,13 @@ h1 {
       <div class="divider"></div>
 
       <div class="final-message">
-        Prepara la valigia.<br>
-        Il prossimo ricordo bello<br>
-        lo costruiremo insieme. ❤️
+        Non è soltanto un viaggio.<br>
+        È un altro pezzetto della nostra storia,
+        tutto da vivere insieme. ❤️
       </div>
-
-      <div class="small-plane">✈</div>
 
     </div>
 
-  </div>
-
-  <div class="footer">
-    ONE JOURNEY · TWO HEARTS · MANY MEMORIES
   </div>
 
 </div>
@@ -383,22 +303,16 @@ h1 {
 <script>
 const steps = [
   {
-    title: "LE DATE",
-    label: "IL NOSTRO VIAGGIO",
-    value: "14–18 SETTEMBRE",
-    detail: "2027"
+    value: "14–18 SETTEMBRE 2027",
+    long: false
   },
   {
-    title: "LA DESTINAZIONE",
-    label: "SI PARTE PER",
     value: "OSLO 🇳🇴",
-    detail: "NORVEGIA"
+    long: false
   },
   {
-    title: "COSA È INCLUSO",
-    label: "IL TUO REGALO",
-    value: "VOLO A/R PER DUE",
-    detail: "+ MINICROCIERA SUI FIORDI NORVEGESI"
+    value: "VOLO A/R + MINICROCIERA SUI FIORDI NORVEGESI",
+    long: true
   }
 ];
 
@@ -414,6 +328,8 @@ const ctx = canvas.getContext("2d");
 
 function startGame() {
   document.getElementById("intro").classList.add("hidden");
+  document.getElementById("brandLabel").textContent =
+    "UN INDIZIO ALLA VOLTA…";
   document.getElementById("game").classList.remove("hidden");
   showStep();
 }
@@ -421,13 +337,9 @@ function startGame() {
 function showStep() {
   const step = steps[currentStep];
 
-  document.getElementById("progress").textContent =
-    "REVELATION 0" + (currentStep + 1) + " / 03";
-
-  document.getElementById("stepTitle").textContent = step.title;
-  document.getElementById("answerLabel").textContent = step.label;
-  document.getElementById("answerValue").textContent = step.value;
-  document.getElementById("answerDetail").textContent = step.detail;
+  const answerValue = document.getElementById("answerValue");
+  answerValue.textContent = step.value;
+  answerValue.classList.toggle("long-answer", step.long);
 
   document.getElementById("hint").textContent =
     "Strofina il dito sulla superficie argentata ✨";
@@ -435,7 +347,11 @@ function showStep() {
   document.getElementById("revealButton").classList.remove("hidden");
   document.getElementById("nextButton").classList.add("hidden");
 
+  document.getElementById("nextButton").textContent =
+    currentStep === 2 ? "SCOPRI IL TUO REGALO" : "CONTINUA";
+
   isRevealed = false;
+  isDrawing = false;
   scratchedDistance = 0;
 
   setTimeout(drawScratchCover, 50);
@@ -472,7 +388,7 @@ function drawScratchCover() {
   ctx.fillStyle = "#526174";
   ctx.font = "bold 11px Arial";
   ctx.textAlign = "center";
-  ctx.fillText("✦  SCRATCH TO REVEAL  ✦",
+  ctx.fillText("✦  GRATTA PER SCOPRIRE  ✦",
     rect.width / 2, rect.height / 2 + 4);
 }
 
@@ -529,7 +445,9 @@ function revealAnswer() {
   if (isRevealed) return;
 
   isRevealed = true;
+  isDrawing = false;
 
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   document.getElementById("hint").textContent =
@@ -537,9 +455,6 @@ function revealAnswer() {
 
   document.getElementById("revealButton").classList.add("hidden");
   document.getElementById("nextButton").classList.remove("hidden");
-
-  document.getElementById("nextButton").textContent =
-    currentStep === 2 ? "SCOPRI IL REGALO COMPLETO" : "CONTINUA";
 }
 
 function nextStep() {
@@ -551,6 +466,8 @@ function nextStep() {
     showStep();
   } else {
     document.getElementById("game").classList.add("hidden");
+    document.getElementById("brandLabel").textContent =
+      "E ORA, LA SORPRESA…";
     document.getElementById("final").classList.remove("hidden");
   }
 }
