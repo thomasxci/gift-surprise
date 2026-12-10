@@ -332,10 +332,13 @@ function startGame() {
   showStep();
 }
 
+
 function showStep() {
   const step = steps[currentStep];
 
   const answerValue = document.getElementById("answerValue");
+  const nextButton = document.getElementById("nextButton");
+
   answerValue.textContent = step.value;
   answerValue.classList.toggle("long-answer", step.long);
 
@@ -343,17 +346,21 @@ function showStep() {
     "Strofina il dito sulla superficie argentata ✨";
 
   document.getElementById("revealButton").classList.remove("hidden");
-  document.getElementById("nextButton").classList.add("hidden");
+  nextButton.classList.add("hidden");
+  nextButton.disabled = false;
 
-  document.getElementById("nextButton").textContent =
+  nextButton.textContent =
     currentStep === 2 ? "SCOPRI IL TUO REGALO" : "CONTINUA";
 
   isRevealed = false;
   isDrawing = false;
   scratchedDistance = 0;
 
-  setTimeout(drawScratchCover, 50);
+  // Prepara subito la superficie argentata,
+  // prima che il browser mostri il nuovo contenuto.
+  drawScratchCover();
 }
+
 
 function drawScratchCover() {
   const rect = canvas.getBoundingClientRect();
@@ -454,8 +461,14 @@ function revealAnswer() {
   document.getElementById("nextButton").classList.remove("hidden");
 }
 
+
 function nextStep() {
-  if (!isRevealed) return;
+  const nextButton = document.getElementById("nextButton");
+
+  if (!isRevealed || nextButton.disabled) return;
+
+  // Evita tocchi multipli durante il passaggio.
+  nextButton.disabled = true;
 
   currentStep++;
 
@@ -463,13 +476,12 @@ function nextStep() {
     showStep();
   } else {
     document.getElementById("game").classList.add("hidden");
+
     document.getElementById("brandLabel").textContent =
       "E ORA, LA SORPRESA…";
+
     document.getElementById("final").classList.remove("hidden");
   }
 }
-</script>
 
-</body>
-</html>
 
