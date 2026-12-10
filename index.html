@@ -230,8 +230,8 @@ h1 {
 
       <div class="divider"></div>
 
-      <button class="start-button" onclick="startGame()">
-        SCOPRI IL TUO REGALO
+      <button type="button" class="start-button" id="startButton">
+  SCOPRI IL TUO REGALO
       </button>
     </div>
 
@@ -323,7 +323,8 @@ let isRevealed = false;
 
 const canvas = document.getElementById("scratchCanvas");
 const ctx = canvas.getContext("2d");
-
+document.getElementById("startButton").addEventListener("click", startGame);
+  
 function startGame() {
   document.getElementById("intro").classList.add("hidden");
   document.getElementById("brandLabel").textContent =
